@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Séminaire Annuel 2025 – Acme Corporation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f5f7; min-height: 100vh; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .header {
+      background: #1a2744; color: white;
+      padding: 20px 24px 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .header-logo {
+      width: 36px; height: 36px; background: #3b82f6;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .header-title { font-size: 16px; font-weight: 500; }
+    .header-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+    .body { padding: 24px; max-width: 600px; margin: 0 auto; }
+    .welcome-card {
+      background: white; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 28px 24px; text-align: center; margin-bottom: 16px;
+    }
+    .welcome-icon {
+      width: 64px; height: 64px; background: #EEF2FF; border-radius: 50%;
+      margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+    }
+    .welcome-icon i { font-size: 28px; color: #4361ee; }
+    .welcome-title { font-size: 20px; font-weight: 600; color: #111; margin-bottom: 8px; }
+    .welcome-sub { font-size: 14px; color: #6b7280; line-height: 1.6; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; color: #374151; margin-bottom: 6px; font-weight: 500; }
+    .form-group input {
+      width: 100%; padding: 10px 14px; font-size: 15px;
+      border: 1px solid #d1d5db; border-radius: 8px; background: white; color: #111;
+    }
+    .form-group input:focus { outline: none; border-color: #4361ee; box-shadow: 0 0 0 3px rgba(67,97,238,0.12); }
+    .btn-primary {
+      width: 100%; padding: 12px; background: #1a2744; color: white;
+      border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 8px;
+    }
+    .btn-primary:hover { background: #243560; }
+    .error-msg {
+      background: #FCEBEB; border: 1px solid #F09595; color: #A32D2D;
+      border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-top: 12px; display: none;
+      align-items: center; gap: 8px;
+    }
+    .schedule-header {
+      background: white; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px;
+    }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%; background: #1a2744; color: white;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500; flex-shrink: 0;
+    }
+    .schedule-name { font-size: 17px; font-weight: 600; color: #111; }
+    .schedule-group { font-size: 12px; color: #4361ee; font-weight: 500; margin-top: 3px; }
+    .section-label {
+      font-size: 11px; font-weight: 600; color: #9ca3af;
+      text-transform: uppercase; letter-spacing: 0.08em; margin: 20px 0 10px;
+    }
+    .slot-card {
+      background: white; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 14px; align-items: flex-start;
+    }
+    .slot-time { font-size: 12px; color: #6b7280; white-space: nowrap; min-width: 90px; padding-top: 2px; }
+    .slot-content { flex: 1; }
+    .slot-title { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 4px; }
+    .slot-detail { font-size: 13px; color: #6b7280; }
+    .slot-badge {
+      font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px;
+      margin-top: 6px; display: inline-block;
+    }
+    .badge-blue { background: #E6F1FB; color: #185FA5; }
+    .badge-teal { background: #E1F5EE; color: #0F6E56; }
+    .badge-amber { background: #FAEEDA; color: #854F0B; }
+    .badge-coral { background: #FAECE7; color: #993C1D; }
+    .badge-purple { background: #EEEDFE; color: #534AB7; }
+    .btn-back {
+      background: transparent; border: 1px solid #d1d5db; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; color: #6b7280; cursor: pointer;
+      margin-bottom: 16px; display: flex; align-items: center; gap: 6px;
+    }
+    .btn-back:hover { background: #f9fafb; }
+    .info-banner {
+      background: #E6F1FB; border: 1px solid #B5D4F4; border-radius: 8px;
+      padding: 10px 14px; font-size: 13px; color: #185FA5;
+      margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+    }
+    .admin-link { text-align: center; margin-top: 20px; font-size: 12px; color: #9ca3af; }
+    .admin-link a { color: #4361ee; text-decoration: none; cursor: pointer; }
+    .admin-panel {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 16px; margin-top: 16px; font-size: 13px;
+    }
+    .admin-panel h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+    .participant-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid #e5e7eb; font-size: 12px; color: #6b7280;
+      flex-wrap: wrap; gap: 4px;
+    }
+    .participant-row:last-child { border-bottom: none; }
+    .p-name { font-weight: 600; color: #111; }
+  </style>
+</head>
+<body>
+
+<!-- ÉCRAN ACCUEIL -->
+<div id="screen-welcome" class="screen active">
+  <div class="header">
+    <div class="header-logo"><i class="ti ti-building-skyscraper"></i></div>
+    <div>
+      <div class="header-title">Séminaire Annuel 2025</div>
+      <div class="header-sub">Acme Corporation · 12 juin 2025</div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="welcome-card">
+      <div class="welcome-icon"><i class="ti ti-id-badge-2"></i></div>
+      <div class="welcome-title">Bienvenue !</div>
+      <div class="welcome-sub">Entrez votre nom et prénom pour accéder à votre programme personnalisé de la journée.</div>
+    </div>
+    <div class="form-group">
+      <label for="inp-prenom">Prénom</label>
+      <input type="text" id="inp-prenom" placeholder="Ex : Marie" />
+    </div>
+    <div class="form-group">
+      <label for="inp-nom">Nom</label>
+      <input type="text" id="inp-nom" placeholder="Ex : Dupont" />
+    </div>
+    <button class="btn-primary" onclick="handleLogin()">
+      <i class="ti ti-calendar-event"></i> Voir mon programme
+    </button>
+    <div class="error-msg" id="error-msg">
+      <i class="ti ti-alert-circle"></i> Participant non trouvé. Vérifiez l'orthographe ou contactez un organisateur.
+    </div>
+    <div class="admin-link">Organisateur ? <a onclick="showAdmin()">Accéder au panneau admin</a></div>
+  </div>
+</div>
+
+<!-- ÉCRAN PLANNING -->
+<div id="screen-schedule" class="screen">
+  <div class="header">
+    <div class="header-logo"><i class="ti ti-building-skyscraper"></i></div>
+    <div>
+      <div class="header-title">Séminaire Annuel 2025</div>
+      <div class="header-sub">Acme Corporation · 12 juin 2025</div>
+    </div>
+  </div>
+  <div class="body">
+    <button class="btn-back" onclick="goBack()"><i class="ti ti-arrow-left"></i> Retour</button>
+    <div class="info-banner"><i class="ti ti-info-circle"></i> Programme personnalisé pour la journée</div>
+    <div class="schedule-header">
+      <div class="avatar" id="sched-avatar">MD</div>
+      <div>
+        <div class="schedule-name" id="sched-name">Marie Dupont</div>
+        <div class="schedule-group" id="sched-group">Groupe A · Atelier Innovation</div>
+      </div>
+    </div>
+    <div class="section-label">Matin</div>
+    <div id="sched-morning"></div>
+    <div class="section-label">Après-midi</div>
+    <div id="sched-afternoon"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DONNÉES À MODIFIER SELON VOS BESOINS
+// ============================================================
+
+const participants = [
+  { prenom: "Marie",    nom: "Dupont",   groupeMatin: "A", groupeAM: 1 },
+  { prenom: "Thomas",   nom: "Martin",   groupeMatin: "A", groupeAM: 2 },
+  { prenom: "Sophie",   nom: "Bernard",  groupeMatin: "A", groupeAM: 3 },
+  { prenom: "Lucas",    nom: "Petit",    groupeMatin: "B", groupeAM: 4 },
+  { prenom: "Emma",     nom: "Leblanc",  groupeMatin: "B", groupeAM: 5 },
+  { prenom: "Hugo",     nom: "Moreau",   groupeMatin: "B", groupeAM: 1 },
+  { prenom: "Camille",  nom: "Garnier",  groupeMatin: "A", groupeAM: 2 },
+  { prenom: "Antoine",  nom: "Roux",     groupeMatin: "B", groupeAM: 3 },
+  { prenom: "Julie",    nom: "Fournier", groupeMatin: "A", groupeAM: 4 },
+  { prenom: "Maxime",   nom: "Girard",   groupeMatin: "B", groupeAM: 5 },
+];
+
+const groupesMatin = {
+  "A": { nom: "Groupe A", salle: "Salle Horizon (Bât. A – RDC)", activite: "Conférence plénière & ateliers stratégie", badge: "badge-blue" },
+  "B": { nom: "Groupe B", salle: "Amphithéâtre Lumière (Bât. B – 1er)", activite: "Conférence plénière & ateliers innovation", badge: "badge-teal" },
+};
+
+const groupesAM = {
+  1: { nom: "Atelier Leadership",           salle: "Salle Horizon (Bât. A – RDC)",    animateur: "Claire Renard",    badge: "badge-blue" },
+  2: { nom: "Atelier Créativité",           salle: "Salle Panorama (Bât. A – 2e)",    animateur: "Julien Vasseur",   badge: "badge-purple" },
+  3: { nom: "Atelier Communication",        salle: "Studio Workshop (Bât. B – RDC)",  animateur: "Nathalie Simon",   badge: "badge-teal" },
+  4: { nom: "Atelier Digital & Data",       salle: "Lab Innovation (Bât. B – 1er)",   animateur: "Pierre Delorme",   badge: "badge-amber" },
+  5: { nom: "Atelier Bien-être & Performance", salle: "Espace Zen (Bât. C – Terrasse)", animateur: "Isabelle Caron", badge: "badge-coral" },
+};
+
+// ============================================================
+
+function normalize(str) {
+  return str.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function handleLogin() {
+  const prenom = document.getElementById("inp-prenom").value;
+  const nom = document.getElementById("inp-nom").value;
+  const p = participants.find(x =>
+    normalize(x.prenom) === normalize(prenom) && normalize(x.nom) === normalize(nom)
+  );
+  const err = document.getElementById("error-msg");
+  if (!p) { err.style.display = "flex"; return; }
+  err.style.display = "none";
+  showSchedule(p);
+}
+
+function showSchedule(p) {
+  document.getElementById("sched-avatar").textContent = p.prenom[0].toUpperCase() + p.nom[0].toUpperCase();
+  document.getElementById("sched-name").textContent = p.prenom + " " + p.nom;
+  const gm = groupesMatin[p.groupeMatin];
+  const gam = groupesAM[p.groupeAM];
+  document.getElementById("sched-group").textContent = gm.nom + " · " + gam.nom;
+
+  document.getElementById("sched-morning").innerHTML =
+    slot("08h30", "Accueil & petit-déjeuner", "Hall principal – Bât. A", "Café, viennoiseries et badge de bienvenue", "badge-blue") +
+    slot("09h00", "Ouverture du séminaire", "Amphithéâtre central (Bât. A)", "Discours du Directeur Général", "badge-blue") +
+    slot("09h30 – 12h30", gm.activite, gm.salle, gm.nom, gm.badge) +
+    slot("12h30", "Déjeuner", "Restaurant d'entreprise (Bât. D)", "Repas avec votre groupe du matin", "badge-blue");
+
+  document.getElementById("sched-afternoon").innerHTML =
+    slot("13h30 – 16h30", gam.nom, gam.salle, "Animé par " + gam.animateur, gam.badge) +
+    slot("16h30", "Pause café", "Hall principal – Bât. A", "Retrouvez tous les participants", "badge-blue") +
+    slot("17h00", "Bilan & clôture", "Amphithéâtre central (Bât. A)", "Restitution et mot de fin", "badge-blue") +
+    slot("18h00", "Cocktail de clôture", "Terrasse du Bât. C", "Célébration avec l'ensemble des équipes", "badge-teal");
+
+  document.getElementById("screen-welcome").classList.remove("active");
+  document.getElementById("screen-schedule").classList.add("active");
+}
+
+function slot(time, title, location, detail, badge) {
+  return `<div class="slot-card">
+    <div class="slot-time">${time}</div>
+    <div class="slot-content">
+      <div class="slot-title">${title}</div>
+      <div class="slot-detail"><i class="ti ti-map-pin" style="font-size:13px;vertical-align:-1px"></i> ${location}</div>
+      <div class="slot-badge ${badge}">${detail}</div>
+    </div>
+  </div>`;
+}
+
+function goBack() {
+  document.getElementById("screen-schedule").classList.remove("active");
+  document.getElementById("screen-welcome").classList.add("active");
+}
+
+function showAdmin() {
+  const existing = document.getElementById("admin-panel");
+  if (existing) { existing.remove(); return; }
+  const panel = document.createElement("div");
+  panel.id = "admin-panel";
+  panel.className = "admin-panel";
+  panel.innerHTML = `<h3><i class="ti ti-users"></i> Liste des participants (${participants.length})</h3>` +
+    participants.map(p => `<div class="participant-row">
+      <span class="p-name">${p.prenom} ${p.nom}</span>
+      <span>Matin : Gr. ${p.groupeMatin} &nbsp;|&nbsp; AM : ${groupesAM[p.groupeAM].nom}</span>
+    </div>`).join("");
+  document.querySelector("#screen-welcome .body").appendChild(panel);
+}
+
+document.getElementById("inp-nom").addEventListener("keydown", e => { if (e.key === "Enter") handleLogin(); });
+document.getElementById("inp-prenom").addEventListener("keydown", e => { if (e.key === "Enter") handleLogin(); });
+</script>
+</body>
+</html>
